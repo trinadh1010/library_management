@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Books</title>
+
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4;}
+header{background:#2c3e50;color:white;text-align:center;padding:15px;}
+nav{background:#34495e;text-align:center;padding:10px;}
+nav a{color:white;margin:10px;text-decoration:none;}
+.card{background:white;padding:20px;margin:20px auto;width:80%;}
+table{width:100%;border-collapse:collapse;}
+th,td{border:1px solid black;padding:10px;text-align:center;}
+tr:hover{background:#ddd;}
+</style>
+
+</head>
+<body>
+
+<header><h1>Books</h1></header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="books.html">Books</a>
+</nav>
+
+<section class="card">
+
+<input type="text" id="search" placeholder="Search books"><br><br>
+
+<table id="table">
+<tr><th>ID</th><th>Name</th><th>Status</th><th>Action</th></tr>
+
+<tr>
+<td>B101</td><td>C Programming</td>
+<td id="s1">Available</td>
+<td><button onclick="toggle('s1')">Toggle</button></td>
+</tr>
+
+<tr>
+<td>B102</td><td>DS</td>
+<td id="s2">Issued</td>
+<td><button onclick="toggle('s2')">Toggle</button></td>
+</tr>
+
+</table>
+
+</section>
+
+<script>
+document.getElementById("search").addEventListener("keyup",function(){
+let val=this.value.toLowerCase();
+let rows=document.querySelectorAll("#table tr");
+
+rows.forEach((r,i)=>{
+if(i===0)return;
+r.style.display=r.innerText.toLowerCase().includes(val)?"":"none";
+});
+});
+
+function toggle(id){
+let el=document.getElementById(id);
+el.innerText=el.innerText==="Available"?"Issued":"Available";
+}
+</script>
+
+</body>
+</html>

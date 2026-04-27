@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Issue & Fine</title>
+
+<style>
+body{font-family:Arial;background:#f4f4f4;margin:0;}
+
+nav{
+    background:#2c3e50;
+    padding:10px;
+    text-align:center;
+}
+
+nav button{
+    padding:10px;
+    margin:5px;
+    cursor:pointer;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    width:80%;
+    margin:30px auto;
+    border-radius:10px;
+    text-align:center;
+}
+
+input{
+    padding:8px;
+    margin:8px;
+}
+
+.hidden{display:none;}
+
+#result{
+    white-space:pre-line;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<button onclick="showPage('issuePage')">Issue Page</button>
+<button onclick="showPage('finePage')">Fine Page</button>
+</nav>
+
+<!-- ISSUE PAGE -->
+<section id="issuePage" class="card">
+
+<h2>Issue Book</h2>
+
+<input type="text" id="memberId" placeholder="Member ID"><br>
+<input type="text" id="book" placeholder="Book Name"><br>
+
+<label>Issue Date:</label><br>
+<input type="date" id="issue"><br>
+
+<label>Return Date (Due Date):</label><br>
+<input type="date" id="return"><br>
+
+<button onclick="issueBook()">Issue Book</button>
+
+<p id="msg"></p>
+
+</section>
+
+<!-- FINE PAGE -->
+<section id="finePage" class="card hidden">
+
+<h2>Check Fine</h2>
+
+<input type="text" id="searchId" placeholder="Enter Member ID"><br>
+<button onclick="findFine()">Find Fine</button>
+
+<p id="result"></p>
+
+</section>
+
+<script>
+
+// 🔁 Switch Pages
+function showPage(page){
+    document.getElementById("issuePage").classList.add("hidden");
+    document.getElementById("finePage").classList.add("hidden");
+    document.getElementById(page).classList.remove("hidden");
+}
+
+// 📅 Format Date (dd/mm/yy)
+function formatDate(date){
+    let d = date.getDate().toString().padStart(2,'0');
+    let m = (date.getMonth()+1).toString().padStart(2,'0');
+    let y = date.getFullYear().toString().slice(-2);
+    return d + "/" + m + "/" + y;
+}
+
+// 📚 Issue Book
+function issueBook(){
+
+let id = document.getElementById("memberId").value;
+let book = document.getElementById("book").value;
+let issue = document.getElementById("issue").value;
+let ret = document.getElementById("return").value;
+
+if(id==="" || book==="" || issue==="" || ret===""){
+    document.getElementById("msg").innerText = "⚠️ Enter all details";
+    return;
+}
+
+let issueDate = new Date(issue);
+let returnDate = new Date(ret);
+
+// ✅ VALIDATION (IMPORTANT FIX)
+if(returnDate < issueDate){
+    document.getElementById("msg").innerText = "❌ Return date cannot be less than Issue date";
+    document.getElementById("msg").style.color = "red";
+    return;
+}
+
+// Save records
+let data = JSON.parse(localStorage.getItem("records")) || [];
+
+data.push({
+    id: id,
+    book: book,
+    issue: issue,
+    return: ret
+});
+
+localStorage.setItem("records", JSON.stringify(data));
+
+document.getElementById("msg").innerText = "✅ Book Issued Successfully";
+document.getElementById("msg").style.color = "green";
+
+// Clear inputs
+document.getElementById("memberId").value="";
+document.getElementById("book").value="";
+document.getElementById("issue").value="";
+document.getElementById("return").value="";
+}
+
+// 💰 Fine Calculation (based on TODAY)
+function findFine(){
+
+let searchId = document.getElementById("searchId").value;
+
+let data = JSON.parse(localStorage.getItem("records")) || [];
+
+let found = data.find(r => r.id === searchId);
+
+if(!found){
+    document.getElementById("result").innerText = "❌ No record found";
+    return;
+}
+
+let returnDate = new Date(found.return);
+let today = new Date();
+
+today.setHours(0,0,0,0);
+returnDate.setHours(0,0,0,0);
+
+let diff = (today - returnDate) / (1000*60*60*24);
+
+let fine = 0;
+
+if(diff > 0){
+    fine = diff * 2;
+    document.getElementById("result").style.color = "red";
+}else{
+    document.getElementById("result").style.color = "green";
+}
+
+// Display with formatted dates
+document.getElementById("result").innerText =
+"Member ID: " + found.id +
+"\nBook: " + found.book +
+"\nDue Date: " + formatDate(returnDate) +
+"\nToday: " + formatDate(today) +
+"\nFine: ₹" + fine;
+
+}
+
+</script>
+
+</body>
+</html>

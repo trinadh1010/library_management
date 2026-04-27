@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Members</title>
+
+<style>
+body{font-family:Arial;background:#f4f4f4;}
+.card{background:white;padding:20px;width:80%;margin:auto;}
+table{width:100%;border-collapse:collapse;}
+th,td{border:1px solid black;padding:10px;text-align:center;}
+</style>
+
+</head>
+<body>
+
+<section class="card">
+
+<input type="text" id="name" placeholder="Enter Name">
+<button onclick="add()">Add</button>
+
+<table id="table">
+<tr><th>ID</th><th>Name</th></tr>
+</table>
+
+</section>
+
+<script>
+function add(){
+let name=document.getElementById("name").value;
+if(name===""){alert("Enter name");return;}
+
+let table=document.getElementById("table");
+let row=table.insertRow();
+
+row.innerHTML=`<td>M00${table.rows.length}</td><td>${name}</td>`;
+}
+</script>
+
+</body>
+</html>

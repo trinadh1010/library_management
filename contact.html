@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact</title>
+
+<style>
+body{font-family:Arial;background:#f4f4f4;}
+.card{background:white;padding:20px;width:80%;margin:auto;}
+</style>
+
+</head>
+<body>
+
+<section class="card">
+
+<form onsubmit="return send()">
+<input type="text" placeholder="Name"><br><br>
+<input type="email" placeholder="Email"><br><br>
+<button type="submit">Send</button>
+</form>
+
+</section>
+
+<script>
+function send(){
+alert("Message Sent!");
+return false;
+}
+</script>
+
+</body>
+</html>
